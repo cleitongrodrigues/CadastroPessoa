@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CadastroPessoa.API/CadastroPessoa.API.csproj" />
+  <Project Path="CadastroPessoa.Application/CadastroPessoa.Application.csproj" />
+  <Project Path="CadastroPessoa.Domain/CadastroPessoa.Domain.csproj" />
+  <Project Path="CadastroPessoa.Infra/CadastroPessoa.Infra.csproj" />
+</Solution>
