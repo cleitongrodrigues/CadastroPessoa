@@ -4,10 +4,9 @@ using System.Text;
 
 namespace CadastroPessoa.Domain.Entities
 {
-    public class Cidade
+    public class Cidade : Entity
     {
-        public int id { get; set; }
-        public string nome { get; set; } = string.Empty;
-        public string? uf { get; set; } 
+        public string Nome { get; set; } = string.Empty;
+        public string? Uf { get; set; } 
     }
 }

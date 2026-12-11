@@ -4,7 +4,8 @@ using System.Text;
 
 namespace CadastroPessoa.Domain.Entities
 {
-    internal class Entity
+    public class Entity
     {
+        public int Id { get; set; }
     }
 }

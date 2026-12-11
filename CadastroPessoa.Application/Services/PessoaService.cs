@@ -1,3 +1,4 @@
+using CadastroPessoa.Application.Interfaces;
 using CadastroPessoa.Domain.Entities;
 using CadastroPessoa.Domain.Interfaces;
 

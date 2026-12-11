@@ -1,4 +1,4 @@
-using CadastroPessoa.Application.Services;
+using CadastroPessoa.Application.Interfaces;
 using CadastroPessoa.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 

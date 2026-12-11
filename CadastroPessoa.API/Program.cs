@@ -1,3 +1,4 @@
+using CadastroPessoa.Application.Interfaces;
 using CadastroPessoa.Application.Services;
 using CadastroPessoa.Domain.Interfaces;
 using CadastroPessoa.Infra.Repositories;
