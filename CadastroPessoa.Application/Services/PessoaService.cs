@@ -7,10 +7,14 @@ namespace CadastroPessoa.Application.Services;
 public class PessoaService : IPessoaService
 {
     private readonly IPessoaRepository _pessoaRepository;
+    private readonly ICidadeRepository _cidadeRepository;
 
-    public PessoaService(IPessoaRepository pessoaRepository)
+    public PessoaService(
+        IPessoaRepository pessoaRepository,
+        ICidadeRepository cidadeRepository)
     {
         _pessoaRepository = pessoaRepository;
+        _cidadeRepository = cidadeRepository;
     }
 
     public Task<IEnumerable<Pessoa>> ObterTodasAsync()
@@ -23,16 +27,16 @@ public class PessoaService : IPessoaService
         return _pessoaRepository.ObterPorIdAsync(id);
     }
 
-    public Task<Pessoa> AdicionarAsync(Pessoa pessoa)
+    public async Task<Pessoa> AdicionarAsync(Pessoa pessoa)
     {
-        ValidarPessoa(pessoa);
-        return _pessoaRepository.AdicionarAsync(pessoa);
+        await ValidarPessoaAsync(pessoa);
+        return await _pessoaRepository.AdicionarAsync(pessoa);
     }
 
-    public Task<bool> AtualizarAsync(Pessoa pessoa)
+    public async Task<bool> AtualizarAsync(Pessoa pessoa)
     {
-        ValidarPessoa(pessoa);
-        return _pessoaRepository.AtualizarAsync(pessoa);
+        await ValidarPessoaAsync(pessoa);
+        return await _pessoaRepository.AtualizarAsync(pessoa);
     }
 
     public Task<bool> RemoverAsync(int id)
@@ -40,7 +44,7 @@ public class PessoaService : IPessoaService
         return _pessoaRepository.RemoverAsync(id);
     }
 
-    private void ValidarPessoa(Pessoa pessoa)
+    private async Task ValidarPessoaAsync(Pessoa pessoa)
     {
         if (string.IsNullOrWhiteSpace(pessoa.Nome))
             throw new ArgumentException("Nome é obrigatório");
@@ -50,5 +54,8 @@ public class PessoaService : IPessoaService
 
         if (pessoa.Telefone != null && pessoa.Telefone.Length > 14)
             throw new ArgumentException("Telefone não pode ter mais de 14 caracteres");
+
+        if (pessoa.CidadeId <= 0 || await _cidadeRepository.ObterPorIdAsync(pessoa.CidadeId) is null)
+            throw new ArgumentException("A cidade informada não existe");
     }
 }

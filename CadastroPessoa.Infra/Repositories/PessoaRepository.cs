@@ -19,7 +19,7 @@ public class PessoaRepository : IPessoaRepository
     public async Task<IEnumerable<Pessoa>> ObterTodasAsync()
     {
         var sql = @"
-            SELECT ID, Nome, Telefone
+            SELECT ID, Nome, Telefone, CidadeId
             FROM Pessoas;
         ";
 
@@ -32,7 +32,7 @@ public class PessoaRepository : IPessoaRepository
     public async Task<Pessoa?> ObterPorIdAsync(int id)
     {
         var sql = @"
-            SELECT ID, Nome, Telefone
+            SELECT ID, Nome, Telefone, CidadeId
             FROM Pessoas
             WHERE ID = @Id;
         ";
@@ -46,8 +46,8 @@ public class PessoaRepository : IPessoaRepository
     public async Task<Pessoa> AdicionarAsync(Pessoa pessoa)
     {
         var sql = @"
-            INSERT INTO Pessoas (Nome, Telefone)
-            VALUES (@Nome, @Telefone);
+            INSERT INTO Pessoas (Nome, Telefone, CidadeId)
+            VALUES (@Nome, @Telefone, @CidadeId);
 
             SELECT CAST(SCOPE_IDENTITY() AS int);
         ";
@@ -65,7 +65,8 @@ public class PessoaRepository : IPessoaRepository
         var sql = @"
             UPDATE Pessoas
             SET Nome = @Nome,
-                Telefone = @Telefone
+                Telefone = @Telefone,
+                CidadeId = @CidadeId
             WHERE ID = @Id;
         ";
 
