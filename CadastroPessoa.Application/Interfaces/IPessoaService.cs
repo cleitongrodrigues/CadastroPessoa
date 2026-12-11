@@ -1,6 +1,6 @@
 using CadastroPessoa.Domain.Entities;
 
-namespace CadastroPessoa.Application.Services;
+namespace CadastroPessoa.Application.Interfaces;
 
 public interface IPessoaService
 {
