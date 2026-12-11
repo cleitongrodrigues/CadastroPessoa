@@ -62,7 +62,14 @@ public class PessoasController : ControllerBase
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Remover(int id)
     {
-        var removida = await _pessoaService.RemoverAsync(id);
-        return removida ? NoContent() : NotFound();
+        try
+        {
+            var removida = await _pessoaService.RemoverAsync(id);
+            return removida ? NoContent() : NotFound();
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(ex.Message);
+        }
     }
 }
